@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ترويسة | مديام</title>
-  <meta name="description" content="صفحة ترويسة تنبني معكم بالتدريج. لو ما راح تبنين الصفحة معنا، اتركي إيميلك ونرسلها لك أول ما تكتمل.">
+  <meta name="description" content="حالياً نبني صفحة ترويسة سوياً على ستوري إنستقرام مديام، وكل مرة نضيف قسم جديد هنا بناءً على أسئلتكم.">
   <link rel="canonical" href="https://midyam.com/tarweesa">
   <meta property="og:title" content="ترويسة | مديام">
-  <meta property="og:description" content="صفحة ترويسة تنبني معكم بالتدريج. لو ما راح تبنين الصفحة معنا، اتركي إيميلك ونرسلها لك أول ما تكتمل.">
+  <meta property="og:description" content="حالياً نبني صفحة ترويسة سوياً على ستوري إنستقرام مديام، وكل مرة نضيف قسم جديد هنا بناءً على أسئلتكم.">
   <meta property="og:url" content="https://midyam.com/tarweesa">
   <meta property="og:image" content="https://midyam.com/og-elegant.jpg">
   <meta property="og:type" content="website">
@@ -20,35 +20,112 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23494a2f'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Georgia,serif' font-size='32' fill='%23f7efe2'%3E%D9%85%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="/styles.css?v=8">
   <style>
-    /* ترويسة — صفحة البداية. نفس خطوط وألوان ومقاسات الصفحة الرئيسية. No letter-spacing on Arabic. */
+    /* ترويسة — هيرو «داخل الملفات». ألوان هوية مديام فقط (brand/tokens.json). No letter-spacing on Arabic. */
+    :root {
+      --tw-ivory: #f7efe2; --tw-cream: #e9dcc4; --tw-olive: #494a2f; --tw-rosewood: #704d4d;
+      --tw-olive-mid: #766d48; --tw-lavender: #a79cac; --tw-sand: #d8c19b; --tw-pink: #ffc1fd;
+      --tw-pink-soft: #f5ddf2; --tw-pistachio: #d9d87a;
+    }
     .tw-hero {
-      min-height: 100vh;
-      min-height: 100svh;
-      background: var(--cream);
-      color: var(--olive);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
+      position: relative; isolation: isolate;
+      min-height: 100vh; min-height: 100svh;
+      background: var(--tw-olive); color: var(--tw-ivory);
+      overflow: hidden; display: flex; flex-direction: column;
+    }
+    .dk-bar {
+      position: relative; z-index: 5;
+      margin: 12px 12px 0; height: 42px; padding: 0 16px;
+      border-radius: 10px; background: var(--tw-pink); color: var(--tw-olive);
+      display: flex; align-items: center; justify-content: space-between;
+      font-family: var(--font-display); font-size: 14.5px; line-height: 1;
+    }
+    .dk-brand { display: inline-flex; align-items: center; gap: 8px; }
+    .dk-mark {
+      width: 22px; height: 22px; border-radius: 50%;
+      background: var(--tw-olive); color: var(--tw-ivory);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 13px; line-height: 1; padding-bottom: 2px;
+    }
+    .dk-status { display: inline-flex; align-items: center; gap: 12px; }
+    .dk-live { display: inline-flex; align-items: center; gap: 6px; }
+    .dk-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--tw-olive); box-shadow: 0 0 0 3px rgba(73,74,47,.16); animation: dk-pulse 2.4s ease-in-out infinite; }
+    @keyframes dk-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .4; } }
+    .dk-icons { display: inline-flex; align-items: center; gap: 9px; opacity: .85; }
+    .dk-icons svg { display: block; }
+
+    .dk-stage {
+      position: relative; z-index: 2; flex: 1;
+      width: min(1180px, 100%); margin-inline: auto;
+      padding: 26px 20px 40px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
       text-align: center;
-      padding: 48px 24px;
-      position: relative;
     }
-    .tw-title {
-      font-family: var(--font-display);
-      font-weight: 500;
-      font-size: clamp(64px, 17vw, 128px);
-      line-height: 1.25;
-      color: var(--olive);
+    .dk-folders { list-style: none; margin: 0; padding: 0; }
+    .dk-folder { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 120px; }
+    .fd-ico { width: 64px; height: auto; display: block; overflow: visible; }
+    .fd-back { fill: var(--fd-back); }
+    .fd-front { fill: var(--fd-front); }
+    .fd-sheet { fill: var(--tw-ivory); }
+    .fd-sand { --fd-back: #c9b189; --fd-front: var(--tw-sand); }
+    .fd-cream { --fd-back: #d9ccb4; --fd-front: var(--tw-cream); }
+    .fd-lavender { --fd-back: #968b9b; --fd-front: var(--tw-lavender); }
+    .fd-pistachio { --fd-back: #c4c36a; --fd-front: var(--tw-pistachio); }
+    .fd-lock rect { fill: var(--tw-olive); }
+    .fd-lock path { stroke: var(--tw-olive); }
+    .dk-folder.is-locked .fd-ico { opacity: .78; }
+    .fd-label { font-family: var(--font-display); font-size: 13.4px; line-height: 1.45; color: var(--tw-ivory); white-space: nowrap; }
+    .dk-folder.is-locked .fd-label { color: var(--tw-cream); opacity: .78; }
+    .fd-num { display: block; font-family: "Lyon", serif; font-size: 11px; opacity: .7; line-height: 1.3; }
+    .dk-folder.is-active .fd-label { background: rgba(247,239,226,.12); border-radius: 4px; padding: 2px 8px 3px; }
+
+    .dk-center { position: relative; z-index: 3; max-width: 540px; }
+    .dk-titlewrap { position: relative; display: inline-block; }
+    .tw-title { font-family: var(--font-display); font-weight: 500; font-size: clamp(70px, 19vw, 128px); line-height: 1.15; color: var(--tw-ivory); }
+    .dk-tag {
+      position: absolute; left: -30px; bottom: 4px;
+      background: var(--tw-pistachio); color: var(--tw-olive);
+      font-family: var(--font-display); font-size: 13px; line-height: 1;
+      padding: 6px 9px 7px; border-radius: 3px; white-space: nowrap; transform: rotate(-3deg);
     }
-    .tw-rule {
-      display: block;
-      width: 44px;
-      height: 1px;
-      margin-top: clamp(18px, 3vw, 28px);
-      background: var(--olive);
-      opacity: .35;
+    .dk-cursor { position: absolute; left: -22px; bottom: -14px; width: 18px; height: auto; }
+    .dk-lead { margin-top: 22px; font-family: var(--font-display); font-size: clamp(17px, 0.5vw + 15.5px, 21px); line-height: 1.75; color: var(--tw-ivory); }
+    .dk-sub { margin-top: 6px; font-size: var(--fs-small); line-height: 1.8; color: var(--tw-cream); opacity: .9; }
+    .dk-ig { margin-top: 20px; background: var(--tw-pink); color: var(--tw-olive); gap: 8px; padding: 11px 22px; font-size: 15.5px; }
+    .dk-ig:hover { background: var(--tw-pink-soft); transform: translateY(-1px); }
+    .dk-ig svg { display: block; }
+    .dk-ig bdi { font-family: "Lyon", serif; }
+
+    .dk-progress { margin: 24px auto 0; width: min(280px, 100%); }
+    .dk-progress-head { display: flex; justify-content: space-between; align-items: baseline; font-size: 12.8px; color: var(--tw-cream); margin-bottom: 7px; }
+    .dk-progress-head span:last-child { opacity: .8; }
+    .dk-track { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+    .dk-seg { height: 7px; border-radius: 999px; background: rgba(247,239,226,.14); border: 1px solid rgba(247,239,226,.22); }
+    .dk-seg.is-done { background: var(--tw-pistachio); border-color: var(--tw-pistachio); }
+
+    @media (max-width: 899px) {
+      .dk-folders { width: 100%; max-width: 360px; display: grid; grid-template-columns: 1fr 1fr; justify-items: center; }
+      .dk-folders-top { order: 1; }
+      .dk-center { order: 2; margin-top: 26px; }
+      .dk-folders-bottom { order: 3; margin-top: 28px; }
     }
+    @media (min-width: 900px) {
+      .dk-bar { margin: 18px 22px 0; height: 46px; padding: 0 20px; font-size: 15.5px; }
+      .dk-stage { padding: 40px 40px 56px; min-height: 640px; }
+      .dk-folders { position: absolute; inset: 0; pointer-events: none; }
+      .dk-folder { position: absolute; width: 150px; pointer-events: auto; }
+      .fd-ico { width: 96px; }
+      .fd-label { font-size: 15px; }
+      .fd-num { font-size: 12px; }
+      .dk-folders .f-1 { top: 10%; right: 9%; }
+      .dk-folders .f-2 { top: 15%; left: 9%; }
+      .dk-folders .f-3 { bottom: 13%; right: 12%; }
+      .dk-folders .f-4 { bottom: 10%; left: 11%; }
+      .tw-title { font-size: clamp(110px, 9vw, 138px); }
+      .dk-tag { left: -56px; bottom: 14px; font-size: 16px; padding: 8px 12px 9px; }
+      .dk-cursor { left: -44px; bottom: -10px; width: 24px; }
+      .dk-progress { width: 320px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .dk-dot { animation: none; } }
 
     .tw-signup {
       background: var(--sage);
@@ -109,8 +186,46 @@
 
   <main>
     <section class="tw-hero" aria-labelledby="tw-title">
-      <h1 id="tw-title" class="tw-title">ترويسة</h1>
-      <span class="tw-rule" aria-hidden="true"></span>
+      <div class="dk-bar">
+        <span class="dk-brand"><span class="dk-mark" aria-hidden="true">م</span><span>مديام · ترويسة</span></span>
+        <span class="dk-status">
+          <span class="dk-live"><span class="dk-dot" aria-hidden="true"></span>قيد البناء</span>
+          <span class="dk-icons" aria-hidden="true">
+            <svg width="15" height="12" viewBox="0 0 15 12"><path d="M1 4.2a9 9 0 0 1 13 0M3.2 6.6a6 6 0 0 1 8.6 0M5.4 9a3 3 0 0 1 4.2 0" fill="none" stroke="#494a2f" stroke-width="1.5" stroke-linecap="round"/><circle cx="7.5" cy="11" r="0.9" fill="#494a2f"/></svg>
+            <svg width="22" height="11" viewBox="0 0 22 11"><rect x="0.6" y="0.6" width="18" height="9.8" rx="2.4" fill="none" stroke="#494a2f" stroke-width="1.2"/><rect x="2.2" y="2.2" width="12" height="6.6" rx="1.2" fill="#494a2f"/><rect x="19.6" y="3.6" width="1.8" height="3.8" rx="0.8" fill="#494a2f"/></svg>
+          </span>
+        </span>
+      </div>
+
+      <div class="dk-stage">
+        <ul class="dk-folders dk-folders-top" aria-label="أقسام الصفحة">
+          <li class="dk-folder f-1 is-active"><svg class="fd-ico fd-pistachio" viewBox="0 0 96 76" aria-hidden="true" focusable="false"><path class="fd-back" d="M4 12C4 7.6 7.6 4 12 4h22c2.4 0 4.6 1.1 6.1 2.9L45.5 13H84c4.4 0 8 3.6 8 8v43c0 4.4-3.6 8-8 8H12c-4.4 0-8-3.6-8-8V12z"/><path class="fd-sheet" d="M14 14h64v30H14z"/><path class="fd-front" d="M4 27c0-3.3 2.7-6 6-6h76c3.3 0 6 2.7 6 6v37c0 4.4-3.6 8-8 8H12c-4.4 0-8-3.6-8-8V27z"/></svg><span class="fd-label"><span class="fd-num">01</span>البداية</span></li>
+          <li class="dk-folder f-2 is-locked"><svg class="fd-ico fd-sand" viewBox="0 0 96 76" aria-hidden="true" focusable="false"><path class="fd-back" d="M4 12C4 7.6 7.6 4 12 4h22c2.4 0 4.6 1.1 6.1 2.9L45.5 13H84c4.4 0 8 3.6 8 8v43c0 4.4-3.6 8-8 8H12c-4.4 0-8-3.6-8-8V12z"/><path class="fd-front" d="M4 27c0-3.3 2.7-6 6-6h76c3.3 0 6 2.7 6 6v37c0 4.4-3.6 8-8 8H12c-4.4 0-8-3.6-8-8V27z"/><g class="fd-lock"><rect x="39" y="43" width="18" height="14" rx="3"/><path d="M42.5 43v-4.5a5.5 5.5 0 0 1 11 0V43" fill="none" stroke-width="2.6"/></g></svg><span class="fd-label"><span class="fd-num">02</span>قسم جديد قريباً</span></li>
+        </ul>
+
+        <div class="dk-center">
+          <div class="dk-titlewrap">
+            <h1 id="tw-title" class="tw-title">ترويسة</h1>
+            <span class="dk-tag">نبنيها سوا</span>
+            <svg class="dk-cursor" viewBox="0 0 24 28" aria-hidden="true" focusable="false"><path d="M3 2.2 21 14.6l-8.1 1.3 4.3 8.2-3.6 1.8-4.2-8.3L3 23.4z" fill="#f7efe2" stroke="#494a2f" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          </div>
+          <p class="dk-lead">حالياً نبني الصفحة سوياً<br>على ستوري إنستقرام مديام</p>
+          <p class="dk-sub">وكل مرة نضيف قسم جديد هنا بناءً على أسئلتكم</p>
+          <a class="btn dk-ig" href="https://instagram.com/midyam.sa" target="_blank" rel="noopener noreferrer">
+            <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.15" fill="currentColor"/></svg>
+            تابعينا على إنستقرام <bdi dir="ltr">@midyam.sa</bdi>
+          </a>
+          <div class="dk-progress" role="img" aria-label="تم بناء قسم واحد، والأقسام الجاية تنضاف بالتدريج">
+            <div class="dk-progress-head"><span>بناء الصفحة</span><span>قسم 1 · والباقي قريباً</span></div>
+            <div class="dk-track"><span class="dk-seg is-done"></span><span class="dk-seg"></span><span class="dk-seg"></span><span class="dk-seg"></span></div>
+          </div>
+        </div>
+
+        <ul class="dk-folders dk-folders-bottom" aria-hidden="true">
+          <li class="dk-folder f-3 is-locked"><svg class="fd-ico fd-lavender" viewBox="0 0 96 76" aria-hidden="true" focusable="false"><path class="fd-back" d="M4 12C4 7.6 7.6 4 12 4h22c2.4 0 4.6 1.1 6.1 2.9L45.5 13H84c4.4 0 8 3.6 8 8v43c0 4.4-3.6 8-8 8H12c-4.4 0-8-3.6-8-8V12z"/><path class="fd-front" d="M4 27c0-3.3 2.7-6 6-6h76c3.3 0 6 2.7 6 6v37c0 4.4-3.6 8-8 8H12c-4.4 0-8-3.6-8-8V27z"/><g class="fd-lock"><rect x="39" y="43" width="18" height="14" rx="3"/><path d="M42.5 43v-4.5a5.5 5.5 0 0 1 11 0V43" fill="none" stroke-width="2.6"/></g></svg><span class="fd-label"><span class="fd-num">03</span>قسم جديد قريباً</span></li>
+          <li class="dk-folder f-4 is-locked"><svg class="fd-ico fd-cream" viewBox="0 0 96 76" aria-hidden="true" focusable="false"><path class="fd-back" d="M4 12C4 7.6 7.6 4 12 4h22c2.4 0 4.6 1.1 6.1 2.9L45.5 13H84c4.4 0 8 3.6 8 8v43c0 4.4-3.6 8-8 8H12c-4.4 0-8-3.6-8-8V12z"/><path class="fd-front" d="M4 27c0-3.3 2.7-6 6-6h76c3.3 0 6 2.7 6 6v37c0 4.4-3.6 8-8 8H12c-4.4 0-8-3.6-8-8V27z"/><g class="fd-lock"><rect x="39" y="43" width="18" height="14" rx="3"/><path d="M42.5 43v-4.5a5.5 5.5 0 0 1 11 0V43" fill="none" stroke-width="2.6"/></g></svg><span class="fd-label"><span class="fd-num">04</span>قسم جديد قريباً</span></li>
+        </ul>
+      </div>
     </section>
 
     <section class="tw-signup" id="notify" aria-labelledby="tw-q">
