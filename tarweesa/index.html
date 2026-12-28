@@ -88,6 +88,7 @@
     .tw-input::placeholder { color: rgba(73, 74, 47, 0.55); font-family: var(--font-text); }
     .tw-row .btn { border: 0; white-space: nowrap; }
     .tw-row .btn[disabled] { opacity: .6; cursor: default; transform: none; }
+    .tw-row[hidden] { display: none; }
     .tw-msg {
       min-height: 1.8em;
       margin-top: 14px;
@@ -167,8 +168,7 @@
         }).then(function (res) {
           if (res.ok) {
             form.reset();
-            input.disabled = true;
-            btn.hidden = true;
+            form.querySelector(".tw-row").hidden = true;
             show("وصلنا إيميلك، ونرسل لك الصفحة أول ما تكتمل.", false);
           } else if (res.status === 400) {
             show("تأكدي إن الإيميل مكتوب بشكل صحيح.", true);
