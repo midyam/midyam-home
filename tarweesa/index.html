@@ -136,23 +136,11 @@
     /* ---------- 02 · عن ترويسة (editorial, standalone) ---------- */
     .ab { background: var(--cream); color: var(--olive); padding: clamp(80px, 11vw, 140px) 24px; }
     .ab-inner { width: min(860px, 100%); margin-inline: auto; }
-    .ab-eyebrow { display: inline-flex; align-items: center; gap: 12px; font-family: var(--font-display); font-weight: 400; font-size: 15px; line-height: 1.4; color: #766d48; }
-    .ab-eyebrow::before { content: ""; width: 28px; height: 1px; background: #766d48; opacity: .55; }
+    .ab-eyebrow { display: inline-flex; align-items: baseline; gap: 12px; font-family: var(--font-display); font-weight: 500; font-size: clamp(24px, 1vw + 20px, 32px); line-height: 1.4; color: var(--olive); }
+    .ab-slash { font-family: "Lyon", serif; font-weight: 400; color: #766d48; opacity: .8; }
     .ab-lead { margin-top: clamp(22px, 3vw, 36px); font-family: var(--font-display); font-weight: 400; font-size: clamp(24px, 1.6vw + 18px, 38px); line-height: 1.7; color: var(--olive); text-wrap: pretty; max-width: 800px; }
     .ab-hl { background-image: linear-gradient(to top, rgba(217,216,122,.75) 0, rgba(217,216,122,.75) .32em, transparent .32em); padding: 0 .06em; }
-    .ab-text { position: relative; margin-top: clamp(26px, 3.4vw, 40px); padding-right: clamp(18px, 2.4vw, 28px); border-right: 1px solid rgba(73,74,47,.28); font-family: var(--font-text); font-size: clamp(16.6px, 0.35vw + 15.4px, 19px); line-height: 1.95; color: var(--olive); opacity: .88; max-width: 620px; }
-    .ab-pillars { list-style: none; margin: clamp(52px, 7vw, 88px) 0 0; padding: clamp(28px, 3.6vw, 44px) 0 0; border-top: 1px solid rgba(73,74,47,.2); display: grid; grid-template-columns: repeat(3, 1fr); }
-    .ab-pillars li { padding: 4px clamp(16px, 2.4vw, 32px); }
-    .ab-pillars li:first-child { padding-right: 0; }
-    .ab-pillars li + li { border-right: 1px solid rgba(73,74,47,.16); }
-    .ab-pk { display: block; font-family: var(--font-display); font-weight: 500; font-size: clamp(20px, 0.7vw + 17px, 25px); line-height: 1.45; color: var(--olive); }
-    .ab-pv { display: block; margin-top: 6px; font-size: var(--fs-small); line-height: 1.7; color: #766d48; }
-    @media (max-width: 640px) {
-      .ab-pillars { grid-template-columns: 1fr; padding-top: 8px; }
-      .ab-pillars li { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 16px 0; }
-      .ab-pillars li + li { border-right: 0; border-top: 1px solid rgba(73,74,47,.14); }
-      .ab-pv { margin-top: 0; text-align: left; }
-    }
+    .ab-text { position: relative; margin-top: clamp(26px, 3.4vw, 40px); padding-right: clamp(18px, 2.4vw, 28px); border-right: 1px solid rgba(73,74,47,.28); font-family: var(--font-text); font-size: clamp(20.8px, 2.4vw, 28.8px); line-height: 1.95; color: var(--olive); opacity: .88; max-width: 620px; }
 
     .tw-signup {
       background: var(--sage);
@@ -258,14 +246,9 @@
 
 <section class="ab" id="about" aria-labelledby="ab-title">
       <div class="ab-inner">
-        <h2 id="ab-title" class="ab-eyebrow">عن ترويسة</h2>
+        <h2 id="ab-title" class="ab-eyebrow"><span class="ab-slash" aria-hidden="true">/</span> عن ترويسة <span class="ab-slash" aria-hidden="true">/</span></h2>
         <p class="ab-lead">ترويسة هي <span class="ab-hl">تجربة التزام جماعية</span> ضمن مجموعة من السيدات، كل وحدة تختار هدف عملي حابة تركز عليه خلال ثلاثة أشهر.</p>
         <p class="ab-text">نلتقي عبر زوم في ورش تطبيقية ولقاءات دورية، نتشارك فيها الرحلة بفضول ولطف، بكل ما فيها من اكتشافات ومنعطفات.</p>
-        <ul class="ab-pillars">
-          <li><span class="ab-pk">3 أشهر</span><span class="ab-pv">هدف عملي واحد</span></li>
-          <li><span class="ab-pk">عبر زوم</span><span class="ab-pv">ورش تطبيقية ولقاءات دورية</span></li>
-          <li><span class="ab-pk">مجموعة سيدات</span><span class="ab-pv">بفضول ولطف</span></li>
-        </ul>
       </div>
     </section>
 
