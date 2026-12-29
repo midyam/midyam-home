@@ -276,6 +276,29 @@
       .mn-def { font-size: 19px; }
     }
 
+    /* ---------- هل تناسبك ترويسة؟ ---------- */
+    .ft { background: var(--cream); color: var(--olive); padding: clamp(64px, 8vw, 112px) 24px clamp(68px, 9vw, 120px); }
+    .ft-inner { width: min(1040px, 100%); margin-inline: auto; }
+    .ft-title { font-family: var(--font-display); font-weight: 500; font-size: 36px; line-height: 1.3; }
+    .ft-list { list-style: none; margin: 28px 0 0; padding: 0; border-top: 1px solid rgba(73,74,47,.32); }
+    .ft-list li { padding: 22px 0; border-bottom: 1px solid rgba(73,74,47,.2); font-family: var(--font-text); font-size: 20.8px; line-height: 1.85; text-wrap: pretty; }
+    .ft-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+    @media (min-width: 760px) {
+      .ft { padding-inline: 56px; }
+      .ft-inner { display: grid; grid-template-columns: minmax(240px, 0.78fr) minmax(0, 1.35fr); column-gap: 36px; align-items: start; }
+      .ft-title { font-size: 40px; text-wrap: balance; }
+      .ft-list { margin-top: 10px; padding: 0; }
+      .ft-list li { padding: 26px 0; font-size: 23px; }
+    }
+    .ft-list .ab-hl { white-space: nowrap; }
+    @media (min-width: 1100px) {
+      .ft { padding-inline: 72px; }
+      .ft-inner { grid-template-columns: 264px minmax(0, 1fr); column-gap: 40px; }
+      .ft-title { font-size: 38px; white-space: nowrap; }
+      .ft-list li { padding: 22px 0; font-size: 21.5px; }
+    }
+    @media (max-width: 359px) { .ft { padding-inline: 20px; } .ft-title { font-size: 31px; } .ft-list li { font-size: 19.5px; } }
+
     .tw-signup {
       background: var(--sage);
       color: var(--olive);
@@ -401,6 +424,19 @@
           </div>
           <p class="mn-say">وفي هذه التجربة، نضع مشروعك أو مهارتك <em class="mn-em">في الصدارة</em> لفترة محددة، لتأخذ <strong class="tx-b">مسارًا واضحًا واستراتيجية عملية</strong>، بدل أن تظل فكرة مؤجّلة تضيع بين المهام.</p>
         </div>
+      </div>
+    </section>
+
+    <section class="ft" id="fit" aria-labelledby="ft-title">
+      <div class="ft-inner">
+        <h2 id="ft-title" class="ft-title">هل تناسبك ترويسة؟</h2>
+        <ul class="ft-list" role="list">
+          <li>لديكِ مشروع أو مهارة تودين التقدم فيها، لكنك <strong class="tx-b">لا تعرفين من أين تبدئين</strong> أو كيف ترتبين الخطوات.</li>
+          <li>تتنقلين بين مهام وأفكار كثيرة، وينتهي الأسبوع <strong class="tx-b">دون أن تتقدمي في أهمها</strong>.</li>
+          <li>تنجزين ما ينتظره الآخرون منك، ويبقى <strong class="tx-b">عملك الخاص في آخر القائمة</strong>.</li>
+          <li><strong class="tx-b">تؤخرين إكمال عملك أو مشاركته</strong>، لأنك تنتظرين أن يصل إلى المستوى الذي يرضيك.</li>
+          <li>يصعب عليك الالتزام بهدفك <strong class="tx-b"><span class="ab-hl">عندما تعملين وحدك</span></strong>.</li>
+        </ul>
       </div>
     </section>
 
