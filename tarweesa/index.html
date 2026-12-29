@@ -141,6 +141,8 @@
     .ab-lead { margin-top: clamp(22px, 3vw, 36px); font-family: var(--font-display); font-weight: 400; font-size: clamp(24px, 1.6vw + 18px, 38px); line-height: 1.7; color: var(--olive); text-wrap: pretty; max-width: 800px; }
     .ab-hl { background-image: linear-gradient(to top, rgba(217,216,122,.75) 0, rgba(217,216,122,.75) .32em, transparent .32em); padding: 0 .06em; }
     .ab-text { position: relative; margin-top: clamp(26px, 3.4vw, 40px); padding-right: clamp(18px, 2.4vw, 28px); border-right: 1px solid rgba(73,74,47,.28); font-family: var(--font-text); font-size: clamp(20.8px, 2.4vw, 28.8px); line-height: 1.95; color: var(--olive); opacity: .88; max-width: 620px; }
+    .ab-text p { text-wrap: balance; }
+    .ab-text p + p { margin-top: .9em; }
 
     /* ---------- معنى ترويسة: صفحة تحريرية، والصورة في موضع الترويسة ---------- */
     .mn {
@@ -185,13 +187,6 @@
       grid-template-columns: minmax(0, 1fr);
       margin-top: clamp(36px, 5vw, 64px);
     }
-    .mn-kicker {
-      font-family: var(--font-display);
-      font-weight: 400;
-      font-size: 16px;
-      line-height: 1.5;
-      color: var(--tw-rosewood);
-    }
     .mn-word {
       margin-top: 6px;
       font-family: var(--font-display);
@@ -200,6 +195,8 @@
       line-height: 1.25;
       color: var(--tw-olive);
     }
+    .mn-def { text-wrap: balance; }
+    .mn-copy .mn-def { margin-top: 12px; }
     .mn-def {
       margin-top: 4px;
       font-family: var(--font-display);
@@ -208,6 +205,7 @@
       line-height: 1.7;
       color: var(--tw-olive);
     }
+    .mn-copy .mn-say { text-wrap: balance; }
     .mn-say {
       margin-top: 28px;
       padding-top: 26px;
@@ -220,18 +218,17 @@
       text-wrap: pretty;
     }
     .mn-em {
+      white-space: nowrap;
       font-family: var(--font-slant);
       font-style: normal;
       font-weight: 400;
       color: var(--tw-rosewood);
     }
-    .mn-keep { white-space: nowrap; }
 
     @media (min-width: 760px) {
       .mn { padding-inline: 56px; }
-      .mn-kicker { font-size: 17px; }
-      .mn-word { font-size: 56px; }
-      .mn-def { margin-top: 8px; font-size: 23px; }
+      .mn-word { font-size: 44px; }
+      .mn-def { font-size: 23px; }
       .mn-copy {
         position: relative;
         grid-template-columns: minmax(240px, 0.78fr) minmax(0, 1.35fr);
@@ -254,8 +251,8 @@
         padding-inline-start: 32px;
         border-top: 0;
         border-inline-start: 0;
-        font-size: 28px;
-        line-height: 1.8;
+        font-size: 26px;
+        line-height: 1.85;
         align-self: center;
       }
     }
@@ -264,7 +261,7 @@
     }
     @media (max-width: 359px) {
       .mn { padding-inline: 20px; }
-      .mn-word { font-size: 36px; }
+      .mn-word { font-size: 33px; }
       .mn-say { font-size: 21px; }
       .mn-def { font-size: 19px; }
     }
@@ -370,8 +367,11 @@
 <section class="ab" id="about" aria-labelledby="ab-title">
       <div class="ab-inner">
         <h2 id="ab-title" class="ab-eyebrow"><span class="ab-slash" aria-hidden="true">/</span> عن ترويسة <span class="ab-slash" aria-hidden="true">/</span></h2>
-        <p class="ab-lead">ترويسة هي <span class="ab-hl">تجربة التزام جماعية</span> ضمن مجموعة من السيدات، تختار فيها كل واحدة هدفها العملي وتركز عليه خلال ثلاثة أشهر.</p>
-        <p class="ab-text">نلتقي عبر زوم في ورش تطبيقية ولقاءات دورية، نتشارك فيها الرحلة بفضول ولطف، بكل ما فيها من اكتشافات ومنعطفات.</p>
+        <p class="ab-lead"><span class="ab-hl">تجربة جماعية</span> لمدة ثلاثة أشهر</p>
+        <div class="ab-text">
+          <p>مساحة مخصّصة للمرأة التي ترغب في التركيز على مشروعها أو مهارتها ضمن مدة محددة، وبناء مسارها العملي الخاص، بصحبة مجموعة من السيدات يشاركنها نفس الهدف.</p>
+          <p>لقاءات مباشرة، توجيه عملي، ومساحة جماعية تراعي الوعي المشاعري والإيقاع الدوري أثناء العمل.</p>
+        </div>
       </div>
     </section>
 
@@ -387,11 +387,10 @@
         </figure>
         <div class="mn-copy">
           <div class="mn-entry">
-            <p class="mn-kicker">في المعجم</p>
-            <h2 id="mn-title" class="mn-word">ترويسة</h2>
-            <p class="mn-def">ما يكون في أعلى الصفحة</p>
+            <h2 id="mn-title" class="mn-word">لماذا اسم ترويسة؟</h2>
+            <p class="mn-def">الترويسة هي ما يتقدّم الصفحة، وما يحدّد الاتجاه قبل التفاصيل.</p>
           </div>
-          <p class="mn-say">نأخذ <span class="mn-keep"><em class="mn-em">هدفك</em>،</span> ونضعه معك في أعلى أولوياتك خلال فترة زمنية محددة، وضمن خطة عملية واضحة</p>
+          <p class="mn-say">وفي هذه التجربة، نضع مشروعك أو مهارتك <em class="mn-em">في الصدارة</em> لفترة محددة، لتأخذ مسارًا واضحًا واستراتيجية عملية، بدل أن تظل فكرة مؤجّلة تضيع بين المهام.</p>
         </div>
       </div>
     </section>
