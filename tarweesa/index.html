@@ -142,80 +142,133 @@
     .ab-hl { background-image: linear-gradient(to top, rgba(217,216,122,.75) 0, rgba(217,216,122,.75) .32em, transparent .32em); padding: 0 .06em; }
     .ab-text { position: relative; margin-top: clamp(26px, 3.4vw, 40px); padding-right: clamp(18px, 2.4vw, 28px); border-right: 1px solid rgba(73,74,47,.28); font-family: var(--font-text); font-size: clamp(20.8px, 2.4vw, 28.8px); line-height: 1.95; color: var(--olive); opacity: .88; max-width: 620px; }
 
-    /* ---------- معنى ترويسة ---------- */
+    /* ---------- معنى ترويسة: صفحة تحريرية، والصورة في موضع الترويسة ---------- */
     .mn {
       position: relative;
-      background: var(--tw-ivory); color: var(--tw-olive);
-      padding: 0 0 88px;
-      --mn-pad: 24px;
-      --mn-head: 76px;
-    }
-    .mn-head {
-      position: sticky; top: 0; z-index: 4;
+      isolation: isolate;
       background: var(--tw-ivory);
-      height: var(--mn-head);
-      display: flex; align-items: center; justify-content: flex-start;
-      padding-inline: max(var(--mn-pad), calc((100% - 1120px) / 2 + var(--mn-pad)));
-      border-bottom: 1px solid rgba(73,74,47,.38);
-    }
-    .mn-goal {
-      font-family: var(--font-display); font-weight: 500;
-      font-size: 34px; line-height: 1.3;
       color: var(--tw-olive);
-      white-space: nowrap;
+      padding: clamp(56px, 8vw, 104px) 24px clamp(64px, 9vw, 112px);
     }
-    .mn-body {
-      width: min(1120px, 100%); margin-inline: auto;
-      padding: 56px var(--mn-pad) 0;
+    .mn::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: .055;
+      mix-blend-mode: multiply;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.286 0 0 0 0 0.290 0 0 0 0 0.184 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
-    .mn-kicker { font-family: var(--font-display); font-size: 20px; line-height: 1.5; color: var(--tw-rosewood); }
+    .mn-page {
+      position: relative;
+      z-index: 1;
+      width: min(1040px, 100%);
+      margin-inline: auto;
+    }
+    .mn-photo {
+      margin: 0;
+      background: var(--tw-cream);
+    }
+    .mn-photo img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 2000 / 860;
+      border-radius: 0;
+    }
+    @media (max-width: 699px) {
+      .mn-photo img { aspect-ratio: 1500 / 820; }
+    }
+    .mn-copy {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      margin-top: clamp(36px, 5vw, 64px);
+    }
+    .mn-kicker {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: 16px;
+      line-height: 1.5;
+      color: var(--tw-rosewood);
+    }
     .mn-word {
-      font-family: var(--font-display); font-weight: 500;
-      font-size: clamp(84px, 27vw, 112px); line-height: 1.25;
+      margin-top: 6px;
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: 40px;
+      line-height: 1.25;
       color: var(--tw-olive);
     }
     .mn-def {
-      margin-top: 6px;
-      font-family: var(--font-display); font-weight: 400;
-      font-size: clamp(26px, 6.4vw, 30px); line-height: 1.6;
+      margin-top: 4px;
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: 20px;
+      line-height: 1.7;
+      color: var(--tw-olive);
     }
     .mn-say {
-      margin-top: 72px;
-      font-family: var(--font-display); font-weight: 400;
-      font-size: clamp(27px, 7.2vw, 32px); line-height: 1.75;
-      text-wrap: balance;
+      margin-top: 28px;
+      padding-top: 26px;
+      border-top: 1px solid rgba(73, 74, 47, .32);
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: 22px;
+      line-height: 1.85;
+      color: var(--tw-olive);
+      text-wrap: pretty;
+    }
+    .mn-em {
+      font-family: var(--font-slant);
+      font-style: normal;
+      font-weight: 400;
+      color: var(--tw-rosewood);
     }
     .mn-keep { white-space: nowrap; }
-    .mn-slot { position: relative; display: inline-block; white-space: nowrap; }
-    .mn-ghost { color: rgba(73,74,47,.34); }
-    .mn-trace {
-      position: absolute; right: 0; left: 0; bottom: .02em;
-      border-bottom: 2px solid rgba(73,74,47,.34);
-    }
-    .mn-fly {
-      position: absolute; z-index: 6;
-      top: 0; left: 0;
-      font-family: var(--font-display); font-weight: 500;
-      line-height: 1.3; white-space: nowrap;
-      color: var(--tw-olive);
-      transform-origin: 0 0;
-      pointer-events: none;
-      visibility: hidden;
-    }
-    .mn.is-live .mn-fly { visibility: visible; }
-    .mn.is-live .mn-goal { visibility: hidden; }
+    .mn-br { display: none; }
+    @media (max-width: 1099px) { .mn-br { display: block; } }
 
     @media (min-width: 760px) {
-      .mn { padding-bottom: 72px; --mn-pad: 48px; --mn-head: 96px; }
-      .mn-goal { font-size: 48px; }
-      .mn-body { padding-top: 52px; }
-      .mn-kicker { font-size: 24px; }
-      .mn-word { font-size: clamp(140px, 15vw, 200px); }
-      .mn-def { margin-top: 10px; font-size: clamp(34px, 3.2vw, 44px); }
-      .mn-say { margin-top: 64px; font-size: clamp(38px, 3.8vw, 52px); line-height: 1.7; }
+      .mn { padding-inline: 56px; }
+      .mn-kicker { font-size: 17px; }
+      .mn-word { font-size: 56px; }
+      .mn-def { margin-top: 8px; font-size: 23px; }
+      .mn-copy {
+        position: relative;
+        grid-template-columns: minmax(240px, 0.78fr) minmax(0, 1.35fr);
+        column-gap: 36px;
+        align-items: start;
+        margin-top: clamp(48px, 5.5vw, 72px);
+      }
+      .mn-copy::before {
+        content: "";
+        position: absolute;
+        top: 4px;
+        bottom: 4px;
+        inset-inline-start: calc((100% - 36px) * 0.78 / 2.13 + 18px);
+        width: 1px;
+        background: rgba(73, 74, 47, .32);
+      }
+      .mn-say {
+        margin-top: 0;
+        padding-top: 6px;
+        padding-inline-start: 32px;
+        border-top: 0;
+        border-inline-start: 0;
+        font-size: 28px;
+        line-height: 1.8;
+        align-self: center;
+      }
+    }
+    @media (min-width: 1100px) {
+      .mn { padding-inline: 72px; }
     }
     @media (max-width: 359px) {
-      .mn { --mn-pad: 18px; }
+      .mn { padding-inline: 20px; }
+      .mn-word { font-size: 36px; }
+      .mn-say { font-size: 21px; }
+      .mn-def { font-size: 19px; }
     }
 
     .tw-signup {
@@ -325,16 +378,24 @@
     </section>
 
 <section class="mn" id="meaning" aria-labelledby="mn-title">
-      <div class="mn-head">
-        <span class="mn-goal" id="mnGoal" aria-hidden="true">هدفك</span>
+      <div class="mn-page">
+        <figure class="mn-photo">
+          <picture>
+            <source media="(max-width: 699px)" type="image/webp" srcset="/tarweesa/meaning-blue-strip-mobile-w750.webp 750w, /tarweesa/meaning-blue-strip-mobile-w1500.webp 1500w" sizes="calc(100vw - 48px)">
+            <source media="(max-width: 699px)" type="image/jpeg" srcset="/tarweesa/meaning-blue-strip-mobile-w750.jpg 750w, /tarweesa/meaning-blue-strip-mobile-w1500.jpg 1500w" sizes="calc(100vw - 48px)">
+            <source type="image/webp" srcset="/tarweesa/meaning-blue-strip-w1200.webp 1200w, /tarweesa/meaning-blue-strip-w2000.webp 2000w" sizes="(min-width: 1160px) 1040px, calc(100vw - 112px)">
+            <img src="/tarweesa/meaning-blue-strip-w1200.jpg" srcset="/tarweesa/meaning-blue-strip-w1200.jpg 1200w, /tarweesa/meaning-blue-strip-w2000.jpg 2000w" sizes="(min-width: 1160px) 1040px, calc(100vw - 112px)" width="2000" height="860" alt="امرأة بفستان أزرق تجلس بجانب نافورة، وفي يدها زنابق" loading="lazy" decoding="async">
+          </picture>
+        </figure>
+        <div class="mn-copy">
+          <div class="mn-entry">
+            <p class="mn-kicker">في المعجم</p>
+            <h2 id="mn-title" class="mn-word">ترويسة</h2>
+            <p class="mn-def">ما يكون في أعلى الصفحة</p>
+          </div>
+          <p class="mn-say">وخلال هذه الفترة نأخذ <span class="mn-keep"><em class="mn-em">هدفك</em>،</span> <br class="mn-br">ونضعه معك في أعلى أولوياتك</p>
+        </div>
       </div>
-      <div class="mn-body">
-        <p class="mn-kicker">في المعجم</p>
-        <h2 id="mn-title" class="mn-word">ترويسة</h2>
-        <p class="mn-def">ما يكون في أعلى الصفحة.</p>
-        <p class="mn-say">وخلال هذه الفترة نأخذ <span class="mn-keep"><span class="mn-slot" id="mnSlot"><span class="mn-ghost" id="mnGhost">هدفك</span><span class="mn-trace" aria-hidden="true"></span></span>،</span> ونضعه معك في أعلى أولوياتك</p>
-      </div>
-      <span class="mn-fly" id="mnFly" aria-hidden="true">هدفك</span>
     </section>
 
         <section class="tw-signup" id="notify" aria-labelledby="tw-q">
@@ -405,151 +466,6 @@
           btn.disabled = false;
         });
       });
-    })();
-  </script>
-  <script>
-    (function () {
-      var section = document.getElementById("meaning");
-      var goal = document.getElementById("mnGoal");
-      var ghost = document.getElementById("mnGhost");
-      var fly = document.getElementById("mnFly");
-      if (!section || !goal || !ghost || !fly) return;
-      var mq = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
-      var m = null, current = 1, target = 1, frame = 0;
-
-      function clamp(v) { return Math.max(0, Math.min(1, v)); }
-      function ease(t) { t = clamp(t); return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
-      function reduced() { return !!(mq && mq.matches); }
-
-      // Layout positions relative to the section, independent of transforms.
-      function offsetIn(el) {
-        var x = 0, y = 0, n = el;
-        while (n && n !== section) { x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent; }
-        return { x: x, y: y };
-      }
-
-      function measure() {
-        var g = offsetIn(goal), h = offsetIn(ghost);
-        var secBox0 = section.getBoundingClientRect();
-        var headBox = goal.parentElement.getBoundingClientRect();
-        var goalBox = goal.getBoundingClientRect();
-        // Sticky header: destination follows the visible header, in section coordinates.
-        g = { x: goalBox.left - secBox0.left, y: goalBox.top - secBox0.top };
-        var gs = parseFloat(getComputedStyle(goal).fontSize);
-        var hs = parseFloat(getComputedStyle(ghost).fontSize);
-        fly.style.fontSize = gs + "px";
-        var word = document.querySelector(".mn-word");
-        var def = document.querySelector(".mn-def");
-        var wr = document.createRange(); wr.selectNodeContents(word);
-        var wordBox = wr.getBoundingClientRect();
-        var secBox = section.getBoundingClientRect();
-        var defOff = offsetIn(def);
-        var say = document.querySelector(".mn-say");
-        var sayOff = offsetIn(say);
-        m = {
-          gx: g.x, gy: g.y,
-          hx: h.x,
-          hy: h.y + (ghost.offsetHeight - goal.offsetHeight * (hs / gs)) / 2,
-          scale: hs / gs,
-          wordLeft: wordBox.left - secBox.left,
-          gapY: (defOff.y + def.offsetHeight + sayOff.y) / 2 - goal.offsetHeight / 2
-        };
-      }
-
-      function readProgress() {
-        var vh = window.innerHeight || document.documentElement.clientHeight;
-        var slot = document.getElementById("mnSlot").getBoundingClientRect();
-        var sec = section.getBoundingClientRect();
-        var say = document.querySelector(".mn-say").getBoundingClientRect();
-        var sayBottomOffset = say.bottom - sec.top;
-        // Start once the sentence is fully on screen; finish while the section top is still at the top.
-        var startTop = (vh - 20) - sayBottomOffset;
-        var endTop = 16;
-        if (startTop - endTop < 90) startTop = endTop + 90;
-        return clamp((startTop - sec.top) / (startTop - endTop));
-      }
-
-      function lerp(a, b, t) { return a + (b - a) * t; }
-
-      function render(p) {
-        if (!m) measure();
-        var secBox = section.getBoundingClientRect();
-        var goalBox = goal.getBoundingClientRect();
-        m.gx = goalBox.left - secBox.left;
-        m.gy = goalBox.top - secBox.top;
-        var pad = parseFloat(getComputedStyle(section).getPropertyValue("--mn-pad")) || 24;
-        var fw = fly.offsetWidth;
-        var fh = fly.offsetHeight;
-        var headH = goal.parentElement.offsetHeight;
-        // left corridor, clear of the big word
-        var laneX = Math.max(8, pad - 6);
-        var wordLeft = m.wordLeft;
-        if (laneX + fw > wordLeft - 6) laneX = Math.max(4, wordLeft - 6 - fw);
-        var headY = m.gy;
-        var gapY = m.gapY;
-
-        var x, y, sc;
-        if (p <= 0) {
-          x = m.hx; y = m.hy; sc = m.scale;
-        } else if (p < .22) {
-          var t = ease(p / .22);
-          x = lerp(m.hx, laneX, t);
-          y = lerp(m.hy, gapY, t);
-          sc = m.scale;
-        } else if (p < .74) {
-          var t2 = ease((p - .22) / .52);
-          x = laneX;
-          y = lerp(gapY, headY, t2);
-          sc = lerp(m.scale, 1, t2);
-        } else {
-          var t3 = ease((p - .74) / .26);
-          x = lerp(laneX, m.gx, t3);
-          y = headY;
-          sc = 1;
-        }
-        fly.style.transform = "translate3d(" + x.toFixed(2) + "px," + y.toFixed(2) + "px,0) scale(" + sc.toFixed(4) + ")";
-      }
-
-      function showFinal() {
-        if (frame) { cancelAnimationFrame(frame); frame = 0; }
-        section.classList.remove("is-live");
-        fly.style.transform = "";
-        current = target = 1;
-      }
-
-      function tick() {
-        frame = 0;
-        if (reduced()) { showFinal(); return; }
-        current += (target - current) * .2;
-        if (Math.abs(target - current) < .001) current = target;
-        render(current);
-        if (current !== target) frame = requestAnimationFrame(tick);
-      }
-
-      function update(immediate) {
-        if (reduced()) { showFinal(); return; }
-        section.classList.add("is-live");
-        if (immediate === true) measure();
-        target = readProgress();
-        if (immediate === true) {
-          if (frame) { cancelAnimationFrame(frame); frame = 0; }
-          current = target;
-          render(current);
-        } else if (!frame) {
-          frame = requestAnimationFrame(tick);
-        }
-      }
-
-      window.addEventListener("scroll", function () { update(false); }, { passive: true });
-      window.addEventListener("resize", function () { update(true); });
-      window.addEventListener("load", function () { update(true); });
-      if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { update(true); });
-      if (window.ResizeObserver) new ResizeObserver(function () { update(true); }).observe(section);
-      if (mq) {
-        if (mq.addEventListener) mq.addEventListener("change", function () { update(true); });
-        else if (mq.addListener) mq.addListener(function () { update(true); });
-      }
-      update(true);
     })();
   </script>
 </body>
