@@ -142,6 +142,93 @@
     .ab-hl { background-image: linear-gradient(to top, rgba(217,216,122,.75) 0, rgba(217,216,122,.75) .32em, transparent .32em); padding: 0 .06em; }
     .ab-text { position: relative; margin-top: clamp(26px, 3.4vw, 40px); padding-right: clamp(18px, 2.4vw, 28px); border-right: 1px solid rgba(73,74,47,.28); font-family: var(--font-text); font-size: clamp(20.8px, 2.4vw, 28.8px); line-height: 1.95; color: var(--olive); opacity: .88; max-width: 620px; }
 
+    /* ---------- معنى ترويسة ---------- */
+    .mn { background: var(--tw-ivory); color: var(--tw-olive); padding: 80px 20px; }
+    .mn-inner { width: min(780px, 100%); margin-inline: auto; }
+    .mn-paper { position: relative; }
+    .mn-paper::before {
+      content: ""; position: absolute; inset: 0;
+      background: var(--tw-sand); border-radius: 2px;
+      transform: rotate(-1.8deg) translateY(3px);
+    }
+    .mn-sheet {
+      --rh: 54px; --pad: 26px;
+      position: relative; overflow: hidden; isolation: isolate;
+      background: var(--tw-cream);
+      border: 1px solid var(--tw-sand);
+      border-radius: 2px;
+      box-shadow: 0 20px 40px -28px rgba(73,74,47,.45);
+    }
+    .mn-sheet::after {
+      content: ""; position: absolute; inset: 8px;
+      border: 1px solid rgba(73,74,47,.22);
+      pointer-events: none; z-index: 5;
+    }
+    .mn-headspace { height: var(--rh); }
+    .mn-content { position: relative; z-index: 1; padding: 24px var(--pad) 20px; }
+    .mn-entry { text-align: right; }
+    .mn-kicker { font-family: var(--font-display); font-size: 18px; line-height: 1.5; color: var(--tw-rosewood); }
+    .mn-word { font-family: var(--font-display); font-weight: 500; font-size: 54px; line-height: 1.35; color: var(--tw-olive); }
+    .mn-def { margin-top: 2px; max-width: 62%; font-family: var(--font-display); font-size: 22px; line-height: 1.65; text-wrap: balance; }
+    .mn-divider { display: flex; align-items: center; gap: 12px; margin: 18px 0 6px; color: var(--tw-rosewood); }
+    .mn-divider::before, .mn-divider::after { content: ""; flex: 1; border-top: 1px solid rgba(73,74,47,.32); }
+    .mn-divider svg { width: 14px; height: 14px; flex: none; }
+    .mn-list { list-style: none; margin: 0; padding: 0; height: calc(var(--rh) * 3); position: relative; }
+    .mn-item {
+      position: relative; height: var(--rh); display: flex; align-items: center; gap: 14px;
+      font-family: var(--font-text); font-size: 20px; color: var(--tw-olive);
+      border-bottom: 1px solid rgba(73,74,47,.12);
+    }
+    .mn-item > span:first-child { min-width: 62px; }
+    .mn-item:last-child { border-bottom: 0; }
+    .mn-line { display: block; flex: none; border-top: 1.5px dotted rgba(73,74,47,.38); }
+    .mn-band {
+      position: absolute; z-index: 2; top: 0; left: 0; right: 0;
+      height: var(--rh); background: var(--tw-olive);
+    }
+    .mn-goal {
+      position: absolute; z-index: 4; top: 0; right: calc(var(--pad) - 16px);
+      height: var(--rh); padding: 0 16px;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display); font-weight: 500;
+      font-size: 26px; line-height: 1.3; white-space: nowrap;
+    }
+    .mn-pill {
+      position: absolute; inset: 6px 0; border-radius: 999px;
+      background: var(--tw-olive); opacity: 0;
+    }
+    .mn-goal-text { position: relative; color: var(--tw-ivory); }
+    .mn-close {
+      margin: 38px auto 0; max-width: 700px; text-align: center;
+      font-family: var(--font-display); font-weight: 400;
+      font-size: 24px; line-height: 1.8; text-wrap: balance;
+    }
+    .mn-close mark {
+      color: inherit;
+      background: linear-gradient(to top, rgba(217,216,122,.75) 0, rgba(217,216,122,.75) .32em, transparent .32em);
+      padding: 0 .04em;
+    }
+
+    @media (min-width: 760px) {
+      .mn { padding: 112px 32px; }
+      .mn-sheet { --rh: 58px; --pad: 56px; }
+      .mn-sheet::after { inset: 11px; border-width: 1px; }
+      .mn-content { padding-top: 32px; padding-bottom: 24px; }
+      .mn-kicker { font-size: 20px; }
+      .mn-word { font-size: 76px; }
+      .mn-def { max-width: 66%; font-size: 27px; margin-top: 4px; }
+      .mn-divider { margin: 22px 0 8px; }
+      .mn-item { font-size: 21px; gap: 18px; }
+      .mn-item > span:first-child { min-width: 78px; }
+      .mn-goal { font-size: 29px; }
+      .mn-close { margin-top: 48px; font-size: 34px; }
+    }
+    @media (max-width: 360px) {
+      .mn { padding-inline: 12px; }
+      .mn-sheet { --pad: 20px; }
+      .mn-def { max-width: 65%; font-size: 20px; }
+    }
+
     .tw-signup {
       background: var(--sage);
       color: var(--olive);
@@ -248,6 +335,37 @@
       </div>
     </section>
 
+    <section class="mn" id="meaning" aria-labelledby="mn-title">
+      <div class="mn-inner">
+        <div class="mn-paper">
+          <div class="mn-sheet" id="mnSheet">
+            <div class="mn-headspace" aria-hidden="true"></div>
+            <div class="mn-band" id="mnBand" aria-hidden="true"></div>
+            <div class="mn-content" id="mnContent">
+              <div class="mn-entry">
+                <p class="mn-kicker">في المعجم</p>
+                <h2 id="mn-title" class="mn-word">ترويسة</h2>
+                <p class="mn-def">ما يكون في أعلى الصفحة.</p>
+              </div>
+              <div class="mn-divider" aria-hidden="true">
+                <svg viewBox="0 0 16 16" fill="currentColor" focusable="false"><path d="M8 0c.8 4.4 3.6 7.2 8 8-4.4.8-7.2 3.6-8 8-.8-4.4-3.6-7.2-8-8 4.4-.8 7.2-3.6 8-8Z"/></svg>
+              </div>
+              <ul class="mn-list" id="mnList">
+                <li class="mn-item"><span>العمل</span><span class="mn-line" aria-hidden="true" style="width: 38%"></span></li>
+                <li class="mn-item"><span>البيت</span><span class="mn-line" aria-hidden="true" style="width: 30%"></span></li>
+                <li class="mn-item" id="mnLast"><span>الرسائل</span><span class="mn-line" aria-hidden="true" style="width: 42%"></span></li>
+              </ul>
+            </div>
+            <p class="mn-goal" id="mnGoal">
+              <span class="mn-pill" aria-hidden="true"></span>
+              <span class="mn-goal-text">هدفك</span>
+            </p>
+          </div>
+        </div>
+        <p class="mn-close">وإحنا خلال هذي الفترة بناخذ هدفك، ونخليك تحطينه <mark>أعلى أولوياتك</mark></p>
+      </div>
+    </section>
+
     <section class="tw-signup" id="notify" aria-labelledby="tw-q">
       <div class="tw-signup-inner">
         <h2 id="tw-q" class="tw-q">ما راح تبنين الصفحة معنا؟</h2>
@@ -316,6 +434,114 @@
           btn.disabled = false;
         });
       });
+    })();
+  </script>
+  <script>
+    (function () {
+      var sheet = document.getElementById("mnSheet");
+      var content = document.getElementById("mnContent");
+      var list = document.getElementById("mnList");
+      var goal = document.getElementById("mnGoal");
+      var last = document.getElementById("mnLast");
+      var band = document.getElementById("mnBand");
+      if (!sheet || !content || !list || !goal || !last || !band) return;
+
+      var pill = goal.querySelector(".mn-pill");
+      var mq = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+      var current = 1, target = 1, frame = 0;
+      var m = null;
+
+      function clamp(v) { return Math.max(0, Math.min(1, v)); }
+      function ease(t) { t = clamp(t); return t * t * (3 - 2 * t); }
+      function range(p, a, b) { return ease((p - a) / (b - a)); }
+      function reduced() { return !!(mq && mq.matches); }
+
+      function measure() {
+        var cs = window.getComputedStyle(sheet);
+        var pad = parseFloat(cs.getPropertyValue("--pad")) || 26;
+        m = {
+          rh: goal.offsetHeight,
+          first: content.offsetTop + list.offsetTop,
+          travel: 0
+        };
+        m.travel = Math.max(0, sheet.clientWidth - (pad - 16) - goal.offsetWidth - Math.max(20, pad - 16));
+      }
+
+      function readProgress() {
+        var r = sheet.getBoundingClientRect();
+        var vh = window.innerHeight || document.documentElement.clientHeight;
+        var h = r.height;
+        var start = vh - h;
+        var end = Math.max(24, Math.min(96, (vh - h) * .25));
+        if (start - end < 280) start += Math.min(280 - (start - end), h * .16);
+        if (start - end < 280) end = start - 280;
+        return clamp((start - r.top) / (start - end));
+      }
+
+      function render(p) {
+        if (!m) measure();
+        var rh = m.rh;
+        var open = range(p, .28, .76);
+        var contentY = -rh * (1 - open);
+        var initialY = m.first - rh + rh * 2;
+
+        // Rise along the open left side, then cross within the newly opened header.
+        var rise = range(p, .12, .78);
+        var y = initialY * (1 - rise);
+        var out = range(p, .02, .22);
+        var back = range(p, .78, .98);
+        var x = -m.travel * out * (1 - back);
+
+        content.style.transform = "translate3d(0," + contentY.toFixed(2) + "px,0)";
+        goal.style.transform = "translate3d(" + x.toFixed(2) + "px," + y.toFixed(2) + "px,0) rotate(" + (-3 * out * (1 - back)).toFixed(2) + "deg)";
+        last.style.transform = "translate3d(0," + (rh * (1 - range(p, .16, .62))).toFixed(2) + "px,0)";
+
+        band.style.opacity = range(p, .77, .96).toFixed(4);
+        pill.style.opacity = p >= .96 ? "0" : "1";
+
+      }
+
+      function showFinal() {
+        if (frame) { cancelAnimationFrame(frame); frame = 0; }
+        [content, goal, last, band, pill].forEach(function (el) {
+          el.style.transform = "";
+          el.style.opacity = "";
+        });
+        current = target = 1;
+      }
+
+      function tick() {
+        frame = 0;
+        if (reduced()) { showFinal(); return; }
+        current += (target - current) * .22;
+        if (Math.abs(target - current) < .001) current = target;
+        render(current);
+        if (current !== target) frame = requestAnimationFrame(tick);
+      }
+
+      function update(immediate) {
+        if (reduced()) { showFinal(); return; }
+        if (immediate === true) measure();
+        target = readProgress();
+        if (immediate === true) {
+          if (frame) { cancelAnimationFrame(frame); frame = 0; }
+          current = target;
+          render(current);
+        } else if (!frame) {
+          frame = requestAnimationFrame(tick);
+        }
+      }
+
+      window.addEventListener("scroll", function () { update(false); }, { passive: true });
+      window.addEventListener("resize", function () { update(true); });
+      window.addEventListener("load", function () { update(true); });
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { update(true); });
+      if (window.ResizeObserver) new ResizeObserver(function () { measure(); update(false); }).observe(sheet);
+      if (mq) {
+        if (mq.addEventListener) mq.addEventListener("change", function () { update(true); });
+        else if (mq.addListener) mq.addListener(function () { update(true); });
+      }
+      update(true);
     })();
   </script>
 </body>
