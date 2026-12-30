@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>الصفحة غير موجودة | مديام</title>
+  <link rel="icon" href="/logos/midyam-logo-cream.svg" type="image/svg+xml">
+  <style>
+    /* Midyam brand tokens (brand/tokens.json). No letter-spacing on Arabic. */
+    @font-face { font-family: "Lyon Arabic Display"; src: url("/fonts/LyonArabicDisplay-Medium.v2.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+    @font-face { font-family: "Lyon Arabic Text"; src: url("/fonts/LyonArabicText-Regular.v2.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+    :root { --ivory: #f7efe2; --olive: #494a2f; --menu-cream: #ece9c8; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      background: var(--olive);
+      color: var(--ivory);
+      font-family: "Lyon Arabic Text", serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 48px 24px;
+      text-align: center;
+    }
+    main { max-width: 560px; }
+    .logo { width: 120px; height: auto; margin: 0 auto 40px; display: block; }
+    .code { font-family: "Lyon Arabic Display", serif; font-weight: 500; font-size: 15px; color: var(--menu-cream); opacity: .8; margin: 0 0 12px; }
+    h1 { font-family: "Lyon Arabic Display", serif; font-weight: 500; font-size: clamp(30px, 4vw, 44px); line-height: 1.45; margin: 0 0 16px; }
+    p { font-size: 17px; line-height: 1.9; margin: 0 0 36px; opacity: .92; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      font-family: "Lyon Arabic Display", serif; font-size: 16px; line-height: 1.2;
+      text-decoration: none; border-radius: 999px; padding: 12px 28px;
+      background: var(--menu-cream); color: var(--olive);
+      transition: background-color .35s ease;
+    }
+    .btn:hover, .btn:focus-visible { background: var(--ivory); }
+  </style>
+</head>
+<body>
+  <main>
+    <a href="/" aria-label="مديام، الصفحة الرئيسية"><img class="logo" src="/logos/midyam-logo-cream.svg" alt="مديام" width="510" height="344"></a>
+    <p class="code">404</p>
+    <h1>الصفحة غير موجودة</h1>
+    <p>يبدو أن الرابط غير صحيح، أو أن الصفحة انتقلت إلى مكان آخر.</p>
+    <a class="btn" href="/">العودة إلى الرئيسية</a>
+  </main>
+</body>
+</html>
