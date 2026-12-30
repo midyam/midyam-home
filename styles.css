@@ -356,9 +356,12 @@ strong, b { font-weight: 600; font-family: var(--font-text); }
   margin-right: 121px;
 }
 .story-birth strong { font-weight: 500; font-family: var(--font-display); }
-.story-closing { margin-top: clamp(56px, 6vw, 96px); text-align: center; }
-.closing-slant { font-family: var(--font-slant); font-size: clamp(20.3px, 0.9vw + 15px, 28.9px); line-height: 1.6; }
-.signature { margin-top: 14px; font-family: var(--font-slant); font-size: 16.1px; opacity: .85; }
+.story-closing { margin: clamp(56px, 6vw, 96px) auto 0; max-width: 760px; text-align: center; padding-top: clamp(40px, 4vw, 64px); border-top: 1px solid var(--hair-dark); }
+.closing-text { font-size: var(--fs-lead); line-height: 1.85; }
+.closing-text strong { font-family: var(--font-display); font-weight: 500; }
+.closing-text + .closing-slant { margin-top: 18px; }
+.closing-slant { font-family: var(--font-slant); font-size: clamp(19px, 0.6vw + 16px, 24px); line-height: 1.8; opacity: .9; }
+.signature { margin-top: 22px; font-family: var(--font-slant); font-size: 16.1px; opacity: .85; }
 
 /* ---------- 6. PATHS ---------- */
 .paths { padding: var(--section-pad) 0; }
