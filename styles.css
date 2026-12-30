@@ -50,6 +50,7 @@ h1, h2, h3, h4, p, figure, blockquote, ol, ul { margin: 0; padding: 0; }
 ol, ul { list-style: none; }
 strong, b { font-weight: 600; font-family: var(--font-text); }
 ::selection { background: var(--olive); color: var(--cream); }
+.bg-olive ::selection { background: var(--method-cream); color: var(--olive); }
 
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
