@@ -22,8 +22,8 @@
   var results = {
     a: { label: "أغلب إجاباتك (أ)", title: "سُلالة", text: "شكل الصِلة هي اللي تحتاجينها اليوم. في سُلالة نجتمع مرة في الشهر على زوم، واللقاء مجاني، كل اللي عليك تحضرين دفتر وقلم.. وتفتحين قلبك.", button: "سجلي اهتمامك بسُلالة" },
     b: { label: "أغلب إجاباتك (ب)", title: "ترويسة", text: "أنتِ عارفة وش تبين، بس ينقصك الالتزام والرفقة. في ترويسة تحطين هدفك في الصدارة ثلاث شهور، مع سيدات عندهم نفس النية.", button: "سجلي اهتمامك للدفعة القادمة", href: "https://midyam.com/tarweesa#notify" },
-    c: { label: "أغلب إجاباتك (ج)", title: "توليفة", text: "عندك الكثير تقدمينه، وتحتاجين مساحة ترتبينه فيها. في توليفة نجلس سوا في جلسات فردية، ونصمم طريقة عملك من خبراتك ومهاراتك وهباتك.", button: "ابدئي بالجلسة الاستكشافية", href: "https://cal.com/midyam/discovery" },
-    mixed: { label: "إجاباتك متنوعة", title: "الجلسة الاستكشافية", text: "عادي تكون الصورة مو واضحة الحين. في 45 دقيقة نفهم احتياجك سوا، ونكتشف المساحة اللي تناسبك.", button: "احجزي الجلسة الاستكشافية", href: "https://cal.com/midyam/discovery" }
+    c: { label: "أغلب إجاباتك (ج)", title: "توليفة", text: "عندك الكثير تقدمينه، وتحتاجين مساحة ترتبينه فيها. في توليفة نجلس سوا في جلسات فردية، ونصمم طريقة عملك من خبراتك ومهاراتك وهباتك.", button: "ابدئي بالجلسة الاستكشافية", href: "https://salla.sa/midym/DpmzAlD" },
+    mixed: { label: "إجاباتك متنوعة", title: "الجلسة الاستكشافية", text: "عادي تكون الصورة مو واضحة الحين. في 45 دقيقة نفهم احتياجك سوا، ونكتشف المساحة اللي تناسبك.", button: "احجزي الجلسة الاستكشافية", href: "https://salla.sa/midym/DpmzAlD" }
   };
   var open = document.getElementById("quiz-open");
   var panel = document.getElementById("quiz");
@@ -113,7 +113,7 @@
     } else {
       var link = el("a", "btn btn-olive quiz-action", r.button);
       link.href = r.href;
-      if (r.href.indexOf("https://cal.com/") === 0) {
+      if (r.href.indexOf("https://") === 0) {
         link.target = "_blank";
         link.rel = "noopener noreferrer";
       }
@@ -128,13 +128,14 @@
     controls([retake]);
     settle(title);
   }
-  function sulalaForm(buttonText) {
+  function sulalaForm(buttonText, idp) {
+    idp = idp || "sulala";
     var form = el("form", "quiz-form");
     form.noValidate = true;
     var label = el("label", "sr-only", "البريد الإلكتروني");
-    label.htmlFor = "sulala-email";
+    label.htmlFor = idp + "-email";
     var input = el("input", "quiz-input");
-    input.id = "sulala-email";
+    input.id = idp + "-email";
     input.name = "email";
     input.type = "email";
     input.inputMode = "email";
@@ -155,7 +156,7 @@
     var msg = el("p", "quiz-msg");
     msg.setAttribute("role", "status");
     msg.setAttribute("aria-live", "polite");
-    msg.id = "sulala-msg";
+    msg.id = idp + "-msg";
     input.setAttribute("aria-describedby", msg.id);
     [label, input, hp, btn, msg].forEach(function (e) { form.appendChild(e); });
 
@@ -200,6 +201,8 @@
     });
     return form;
   }
+  var cardSlot = document.getElementById("sulala-card-form");
+  if (cardSlot) cardSlot.replaceChildren(sulalaForm("سجلي اهتمامك", "sulala-card"));
   open.addEventListener("click", function () {
     panel.hidden = false;
     open.hidden = true;
