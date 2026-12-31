@@ -557,3 +557,9 @@ strong, b { font-weight: 600; font-family: var(--font-text); }
   .footer-top { grid-template-columns: 1fr; gap: 36px; }
   .footer-bottom { flex-direction: column; gap: 6px; }
 }
+
+/* Full-width hero menu on desktop */
+@media (min-width: 761px) {
+  .hero-nav { padding-inline: clamp(32px, 6vw, 96px); }
+  .nav-links { justify-content: space-between; }
+}
